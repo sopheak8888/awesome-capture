@@ -1,0 +1,73 @@
+{
+  "manifest_version": 3,
+  "name": "Awesome Capture",
+  "version": "0.1.0",
+  "description": "Screenshot, annotate and record your screen. Every feature is free.",
+  "minimum_chrome_version": "116",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxhYjG8h8JHVltjDz3c7M+GA64CmDACzlAUhUb2qudIv8GIPjh2xQ+1SJ8/q70UR0kPfrFoAS0Xap3g/m6CpyW6FTnE+HyoArgm061ft7eAnDX5rExU2cLZA4Y9wNdXjZHggxFI30ctj6wvb/daY9bOb28JLOXBV2mRzLw1wNwYwu2M8yLKbGpUqTCUVl5eqCdYHYN12/FunTKLmrUnV+9nxHN2X/JkF90d0bxLw1QeI3TEX9k/JLYX3JoWvKaHLofZfILH0ab0eULB4rPXbjLbK/f98K/GfmrQL+nojQfx1jrjk2q5Qe03rnCdRTvmMIHfGoUCoFa968l01dO4YDlwIDAQAB",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Awesome Capture",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "tabCapture",
+    "desktopCapture",
+    "offscreen",
+    "storage",
+    "unlimitedStorage"
+  ],
+  "commands": {
+    "capture-visible": {
+      "suggested_key": {
+        "default": "Alt+Shift+V"
+      },
+      "description": "Capture the visible area"
+    },
+    "capture-area": {
+      "suggested_key": {
+        "default": "Alt+Shift+A"
+      },
+      "description": "Capture a selected area"
+    },
+    "stop-recording": {
+      "suggested_key": {
+        "default": "Alt+Shift+S"
+      },
+      "description": "Stop the recording"
+    }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "camera.html"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ],
+  "host_permissions": [
+    "http://localhost/*"
+  ],
+  "externally_connectable": {
+    "matches": [
+      "http://localhost/*"
+    ]
+  }
+}
